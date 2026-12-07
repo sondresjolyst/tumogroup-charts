@@ -1834,6 +1834,15 @@ entries:
     version: 0.1.0
   sjolystinnovation-app:
   - apiVersion: v2
+    created: "2026-12-07T05:52:14.512821728Z"
+    description: A Helm chart for Kubernetes
+    digest: a6e34c768008e5ad6f9a8b9bf65cf8895c28af9359415ce44a1418a1ada6d604
+    name: sjolystinnovation-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/sjolystinnovation-app-0.1.17/sjolystinnovation-app-0.1.17.tgz
+    version: 0.1.17
+  - apiVersion: v2
     created: "2026-11-23T19:27:59.579756578Z"
     description: A Helm chart for Kubernetes
     digest: b44ed787c537c904c3bc8147a03fccded693b3919f5e0d2ce5b769135247ee65
@@ -2023,4 +2032,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-07T05:52:00.50417604Z"
+generated: "2026-12-07T05:52:14.51320136Z"
