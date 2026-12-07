@@ -733,6 +733,16 @@ entries:
     version: 0.1.1
   blobby-server:
   - apiVersion: v2
+    created: "2026-12-07T06:29:00.854691683Z"
+    description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
+      a LoadBalancer Service
+    digest: 44f5359a4b6c0175e9bc8f98ba10db32d6aed8f4a3c1661c867da14a7cdd943f
+    name: blobby-server
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-server-0.2.3/blobby-server-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
     created: "2026-11-15T14:55:09.940122641Z"
     description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
       a LoadBalancer Service
@@ -2069,4 +2079,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-07T06:10:27.165821778Z"
+generated: "2026-12-07T06:29:00.855175675Z"
