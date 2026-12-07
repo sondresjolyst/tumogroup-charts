@@ -774,6 +774,16 @@ entries:
     version: 0.1.0
   blobby-volley-tournament:
   - apiVersion: v2
+    created: "2026-12-07T06:10:27.165087308Z"
+    description: Next.js site for the Blobby Volley LAN tournament, with database
+      migrations in an init container
+    digest: c113f3329107b814fb3c9309b67ec77bdc8962f6fba2bd721da9dd579d2f1ca5
+    name: blobby-volley-tournament
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-volley-tournament-0.1.10/blobby-volley-tournament-0.1.10.tgz
+    version: 0.1.10
+  - apiVersion: v2
     created: "2026-11-24T15:09:23.299736517Z"
     description: Next.js site for the Blobby Volley LAN tournament, with database
       migrations in an init container
@@ -2059,4 +2069,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-07T05:52:50.487938447Z"
+generated: "2026-12-07T06:10:27.165821778Z"
