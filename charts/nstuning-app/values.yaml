@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/nstuning-app
   pullPolicy: IfNotPresent
-  tag: "v1.9.5@sha256:e8ae0ec489f9730d3a1e66a4fca509b7f278646009a3ec207f9a020e97720d2d"
+  tag: "v1.9.6@sha256:1aeb903297d3cdf8113df89d509fe63e4a0ed50ce01464f100fcea7f5ea19ce8"
 
 imagePullSecrets: []
 nameOverride: ""
