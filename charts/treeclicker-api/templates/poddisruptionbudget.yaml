@@ -1,0 +1,13 @@
+{{- if gt (int .Values.replicaCount) 1 }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "treeclicker-api.fullname" . }}
+  labels:
+    {{- include "treeclicker-api.labels" . | nindent 4 }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      {{- include "treeclicker-api.selectorLabels" . | nindent 6 }}
+{{- end }}
