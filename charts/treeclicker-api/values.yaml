@@ -8,7 +8,7 @@ strategy:
 image:
   repository: sondresjo/treeclicker-api
   pullPolicy: IfNotPresent
-  tag: "v0.1.0@sha256:0a16085b02945ee90f20499a21ee32a0281d3e5c6132161d01533318965328b2"
+  tag: "v0.2.0@sha256:1e49fa6c9d57f5398cec59f4ddacfc15ec716aecd9db36599135d2d7440ff35e"
 
 imagePullSecrets: []
 nameOverride: ""
