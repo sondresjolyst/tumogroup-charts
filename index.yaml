@@ -1763,6 +1763,15 @@ entries:
     version: 0.1.0
   pyttogpanne-app:
   - apiVersion: v2
+    created: "2026-12-14T06:26:26.424394239Z"
+    description: A Helm chart for Kubernetes
+    digest: d093075913a4852cd573b4dfdef3288a40d1c6a5abdf1a71da5b60cabd1811fd
+    name: pyttogpanne-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-app-0.1.16/pyttogpanne-app-0.1.16.tgz
+    version: 0.1.16
+  - apiVersion: v2
     created: "2026-12-07T05:52:00.503711244Z"
     description: A Helm chart for Kubernetes
     digest: fe442aaad6da88afa78060e592521cbe7b2e67625ab610533630f59d3263e2aa
@@ -2170,4 +2179,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-14T06:25:24.909009975Z"
+generated: "2026-12-14T06:26:26.424609838Z"
