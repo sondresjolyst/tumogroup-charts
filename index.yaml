@@ -2099,6 +2099,15 @@ entries:
     version: 0.1.0
   tumogroup-monitor:
   - apiVersion: v2
+    created: "2026-12-14T06:24:44.187058628Z"
+    description: Next.js status page and refresh CronJob for tumogroup-monitor
+    digest: 73715e92b790344e58bb40d056ee55626e59b4da795c0e309bb5b6b0de0496a3
+    name: tumogroup-monitor
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.6/tumogroup-monitor-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
     created: "2026-12-07T05:52:26.549582284Z"
     description: Next.js status page and refresh CronJob for tumogroup-monitor
     digest: 11109e045bb0b3107fe227488b932dc387bae41334a8dc161cc2eeaa05828dbf
@@ -2143,4 +2152,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-14T06:24:11.172385913Z"
+generated: "2026-12-14T06:24:44.187517157Z"
