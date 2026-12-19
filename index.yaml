@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   altinnendata-api:
   - apiVersion: v2
+    created: "2026-12-19T13:40:41.53090277Z"
+    description: A Helm chart for Kubernetes
+    digest: 2f462e9a9241b6a263eec511a08478a8458c91619c7e947e1c17fd6e4f35338a
+    name: altinnendata-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/altinnendata-api-0.1.45/altinnendata-api-0.1.45.tgz
+    version: 0.1.45
+  - apiVersion: v2
     created: "2026-12-19T09:16:24.683026314Z"
     description: A Helm chart for Kubernetes
     digest: b3dfcf5988f8a9af6191664b110508ad99a51e63744c76463569fecb535ecd80
@@ -2270,4 +2279,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-19T13:35:32.55352441Z"
+generated: "2026-12-19T13:40:41.531699143Z"
