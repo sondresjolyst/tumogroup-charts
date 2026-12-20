@@ -995,6 +995,15 @@ entries:
     version: 0.1.0
   bobby-api:
   - apiVersion: v2
+    created: "2026-12-20T10:30:11.918395334Z"
+    description: A Helm chart for Kubernetes
+    digest: 471fc31df93572c332451312a5eef7b5ab59eb01be5d0e71f2783fd753b3b634
+    name: bobby-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/bobby-api-1.0.2/bobby-api-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
     created: "2026-07-12T15:19:31.945454891Z"
     description: A Helm chart for Kubernetes
     digest: 910b47bf72f4074b7a1749f5b1daf00f6e3a8f4f0f8819f3333536f6902d01de
@@ -2306,4 +2315,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-19T18:12:24.772061938Z"
+generated: "2026-12-20T10:30:11.918782006Z"
