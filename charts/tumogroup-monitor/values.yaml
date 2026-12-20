@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/tumogroup-monitor
   pullPolicy: IfNotPresent
-  tag: "v0.2.4@sha256:428fbfd6a5bc61288428b1e9121fa85076c0d8e6c849f5332e581b17d5928855"
+  tag: "v0.2.5@sha256:d89e3e9b9cbdb651351c5454552c743898907a9d854e580af049c515ebaf51f2"
 
 imagePullSecrets: []
 nameOverride: ""
