@@ -3,6 +3,9 @@
   "extends": [
     "github>sondresjolyst/si-renovate-config"
   ],
+  "kubernetes": {
+    "managerFilePatterns": ["/^charts/[^/]+/templates/tests/[^/]+\\.yaml$/"]
+  },
   "packageRules": [
     {
       "description": "The update-chart workflow sets these images and their digests",
