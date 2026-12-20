@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/blobby-volley-tournament
   pullPolicy: IfNotPresent
-  tag: "v0.8.3@sha256:1f6303830cd6fb763cba21cefc0f61495610441ad790a451163f73ab282b33dd"
+  tag: "v0.8.4@sha256:deb94001b438bea441a58ef93f6a4fc67f7925900ab4489972f711f6276767fd"
 
 imagePullSecrets: []
 nameOverride: ""
