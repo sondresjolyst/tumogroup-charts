@@ -8,7 +8,7 @@ strategy:
 image:
   repository: sondresjo/nstuning-api
   pullPolicy: IfNotPresent
-  tag: "v1.11.7@sha256:c1cc20c6d77203f6f767d2d642082d03e89c0189aa7fd70f0f80a15fa0921286"
+  tag: "v1.11.8@sha256:5caaba00ec848b36b5cc89efc3173336013585118a1fecc0d1eda9a32f3330c2"
 
 imagePullSecrets: []
 nameOverride: ""
