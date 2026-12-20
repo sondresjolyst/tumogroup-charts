@@ -886,6 +886,16 @@ entries:
     version: 0.1.1
   blobby-server:
   - apiVersion: v2
+    created: "2026-12-20T21:43:32.446794815Z"
+    description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
+      a LoadBalancer Service
+    digest: 791bfe191d2a6f2618a4951b1cef573876ef17bf3479c83e106facf76b1dc3f8
+    name: blobby-server
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-server-0.2.4/blobby-server-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
     created: "2026-12-07T06:29:00.854691683Z"
     description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
       a LoadBalancer Service
@@ -2362,6 +2372,15 @@ entries:
     version: 0.1.0
   tumogroup-monitor:
   - apiVersion: v2
+    created: "2026-12-20T21:43:32.655988059Z"
+    description: Next.js status page and refresh CronJob for tumogroup-monitor
+    digest: 142b0d16c05ac7c5e15aa9ef5d7b9feb66d9c7b8166ea540529f23388b2b6652
+    name: tumogroup-monitor
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.7/tumogroup-monitor-0.1.7.tgz
+    version: 0.1.7
+  - apiVersion: v2
     created: "2026-12-14T06:24:44.187058628Z"
     description: Next.js status page and refresh CronJob for tumogroup-monitor
     digest: 73715e92b790344e58bb40d056ee55626e59b4da795c0e309bb5b6b0de0496a3
@@ -2415,4 +2434,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-20T21:43:13.455872207Z"
+generated: "2026-12-20T21:43:32.656517354Z"
