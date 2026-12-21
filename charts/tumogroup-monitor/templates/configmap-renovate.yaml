@@ -1,0 +1,11 @@
+{{- if .Values.renovate.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "tumogroup-monitor.fullname" . }}-renovate-config
+  labels:
+    {{- include "tumogroup-monitor.labels" . | nindent 4 }}
+data:
+  config.json: |
+    {{- toPrettyJson .Values.renovate.config | nindent 4 }}
+{{- end }}

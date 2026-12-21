@@ -94,3 +94,46 @@ cronjob:
       cpu: 250m
       memory: 256Mi
   env: []
+
+# Runs Renovate in the cluster. The ingest container stores the run in the monitor database with cronjob.env.
+# The dry-run CronJob is always suspended. Start it by hand with kubectl create job --from=cronjob/<name>.
+renovate:
+  enabled: false
+  image: "ghcr.io/renovatebot/renovate:45.44.0@sha256:6bc7bcac5334357e4d152e90f49ea88e0a06ae93717a800a4a133693f6de7586"
+  imagePullPolicy: IfNotPresent
+  # 5-field cron strings. Each one gets its own CronJob.
+  schedules: []
+  timeZone: ""
+  suspend: false
+  activeDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  # Size limit of each of /tmp and /opt/containerbase, where Renovate installs tools at runtime.
+  tmpSizeLimit: 8Gi
+  # The image user is 12021. /opt/containerbase is an emptyDir, so the image's root group is not needed.
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 12021
+    runAsGroup: 12021
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    seccompProfile:
+      type: RuntimeDefault
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  # Env for the token init container, such as the Renovate app secret.
+  tokenEnv: []
+  # Extra env for the Renovate container.
+  env: []
+  # Renovate global config, rendered as JSON.
+  config: {}
+  grafana:
+    url: ""
+    lokiDatasourceUid: ""
