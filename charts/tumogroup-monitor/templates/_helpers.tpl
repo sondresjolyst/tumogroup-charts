@@ -93,6 +93,15 @@ Stop the render when Renovate is on and a required value is missing.
 {{- if not $r.tokenEnv }}
 {{- fail "renovate.tokenEnv is required when renovate.enabled is true" }}
 {{- end }}
+{{- if not $r.ingestEnv }}
+{{- fail "renovate.ingestEnv is required when renovate.enabled is true" }}
+{{- end }}
+{{- if not $r.config }}
+{{- fail "renovate.config is required when renovate.enabled is true" }}
+{{- end }}
+{{- if ge (add (int $r.timeoutSeconds) 120) (int $r.activeDeadlineSeconds) }}
+{{- fail "renovate.timeoutSeconds plus 120 must be less than renovate.activeDeadlineSeconds" }}
+{{- end }}
 {{- end }}
 
 {{/*
@@ -148,7 +157,7 @@ template:
         volumeMounts:
           - name: renovate-token
             mountPath: /run/renovate-token
-          - name: tmp
+          - name: token-tmp
             mountPath: /tmp
       - name: renovate
         securityContext:
@@ -161,9 +170,14 @@ template:
           - -c
           - |
             date -u +%Y-%m-%dT%H:%M:%SZ > /report/started-at
-            export RENOVATE_TOKEN="$(cat /run/renovate-token/token)"
-            code=0
-            renovate || code=$?
+            if [ -s /run/renovate-token/token ]; then
+              export RENOVATE_TOKEN="$(cat /run/renovate-token/token)"
+              code=0
+              timeout --signal=TERM --kill-after=60 "$RENOVATE_TIMEOUT_SECONDS" renovate || code=$?
+            else
+              echo "token file missing" >&2
+              code=78
+            fi
             echo "$code" > /report/exit-code
             date -u +%Y-%m-%dT%H:%M:%SZ > /report/finished-at
             exit 0
@@ -176,6 +190,8 @@ template:
             value: file
           - name: RENOVATE_REPORT_PATH
             value: /report/report.json
+          - name: RENOVATE_TIMEOUT_SECONDS
+            value: {{ $r.timeoutSeconds | quote }}
           {{- if .dryRun }}
           - name: RENOVATE_DRY_RUN
             value: full
@@ -191,6 +207,8 @@ template:
             mountPath: /tmp
           - name: renovate-containerbase
             mountPath: /opt/containerbase
+          - name: renovate-home
+            mountPath: /home/ubuntu
           - name: renovate-config
             mountPath: /etc/renovate
             readOnly: true
@@ -204,7 +222,7 @@ template:
         resources:
           {{- toYaml $root.Values.cronjob.resources | nindent 10 }}
         env:
-          {{- include "tumogroup-monitor.env" $root.Values.cronjob.env | nindent 10 }}
+          {{- include "tumogroup-monitor.env" $r.ingestEnv | nindent 10 }}
           - name: REPORT_DIR
             value: /report
           - name: POD_NAME
@@ -231,14 +249,22 @@ template:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
+      - name: token-tmp
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Mi
       - name: report
-        emptyDir: {}
+        emptyDir:
+          sizeLimit: 64Mi
       - name: renovate-tmp
         emptyDir:
           sizeLimit: {{ $r.tmpSizeLimit }}
       - name: renovate-containerbase
         emptyDir:
-          sizeLimit: {{ $r.tmpSizeLimit }}
+          sizeLimit: {{ $r.containerbaseSizeLimit }}
+      - name: renovate-home
+        emptyDir:
+          sizeLimit: {{ $r.homeSizeLimit }}
       - name: renovate-config
         configMap:
           name: {{ include "tumogroup-monitor.fullname" $root }}-renovate-config
