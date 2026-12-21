@@ -2388,6 +2388,26 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.1.0/treeclicker-api-0.1.0.tgz
     version: 0.1.0
+  tumo-issues-api:
+  - apiVersion: v2
+    created: "2026-12-21T00:24:03.212218271Z"
+    description: A Helm chart for Kubernetes
+    digest: f6880d96bd68934e274a054d6fdcba678a3d42d52eeb29c3d4c7221c41d63383
+    name: tumo-issues-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-api-0.1.0/tumo-issues-api-0.1.0.tgz
+    version: 0.1.0
+  tumo-issues-app:
+  - apiVersion: v2
+    created: "2026-12-21T00:24:03.383299464Z"
+    description: A Helm chart for Kubernetes
+    digest: 807aea71bda88e67a085b982d3a2e68daca4428d4ed334b3bf3d1dae79a3e142
+    name: tumo-issues-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-app-0.1.0/tumo-issues-app-0.1.0.tgz
+    version: 0.1.0
   tumogroup-monitor:
   - apiVersion: v2
     created: "2026-12-20T21:43:32.655988059Z"
@@ -2452,4 +2472,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-20T23:48:57.791306361Z"
+generated: "2026-12-21T00:24:03.383717436Z"
