@@ -2436,6 +2436,15 @@ entries:
     version: 0.1.0
   tumo-issues-app:
   - apiVersion: v2
+    created: "2026-12-21T17:32:42.71828079Z"
+    description: A Helm chart for Kubernetes
+    digest: f1ce52b7033c6689024b6be62f4627de3f628a2f770aa4a8451c06a887576771
+    name: tumo-issues-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-app-0.1.1/tumo-issues-app-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     created: "2026-12-21T00:24:03.383299464Z"
     description: A Helm chart for Kubernetes
     digest: 807aea71bda88e67a085b982d3a2e68daca4428d4ed334b3bf3d1dae79a3e142
@@ -2508,4 +2517,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-21T17:32:25.384169489Z"
+generated: "2026-12-21T17:32:42.718633917Z"
