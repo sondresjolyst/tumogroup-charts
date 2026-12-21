@@ -53,6 +53,19 @@ spec:
           command: ["node", "server.js"]
           env:
             {{- include "tumogroup-monitor.env" .Values.env | nindent 12 }}
+            {{- if .Values.renovate.enabled }}
+            {{- include "tumogroup-monitor.renovate.scheduleEnv" . | nindent 12 }}
+            - name: RENOVATE_LOG_NAMESPACE
+              value: {{ .Release.Namespace | quote }}
+            {{- with .Values.renovate.grafana.url }}
+            - name: GRAFANA_URL
+              value: {{ . | quote }}
+            {{- end }}
+            {{- with .Values.renovate.grafana.lokiDatasourceUid }}
+            - name: GRAFANA_LOKI_DATASOURCE_UID
+              value: {{ . | quote }}
+            {{- end }}
+            {{- end }}
           volumeMounts:
             - name: cache
               mountPath: /app/.next/cache

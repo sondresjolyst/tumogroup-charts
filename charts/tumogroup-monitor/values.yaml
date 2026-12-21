@@ -94,3 +94,66 @@ cronjob:
       cpu: 250m
       memory: 256Mi
   env: []
+
+# Runs Renovate in the cluster. The ingest container stores the run in the monitor database.
+# The dry-run CronJob is always suspended. Start it by hand with kubectl create job --from=cronjob/<name>.
+# concurrencyPolicy Forbid applies to each CronJob on its own, so a manual dry-run job can overlap a scheduled run.
+renovate:
+  enabled: false
+  image: "ghcr.io/renovatebot/renovate:45.44.0@sha256:6bc7bcac5334357e4d152e90f49ea88e0a06ae93717a800a4a133693f6de7586"
+  imagePullPolicy: IfNotPresent
+  # 5-field cron strings. Each one gets its own CronJob.
+  schedules: []
+  timeZone: ""
+  suspend: false
+  # Renovate gets TERM after timeoutSeconds and KILL 60 seconds later. Keep timeoutSeconds + 120 below activeDeadlineSeconds.
+  timeoutSeconds: 3300
+  activeDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  # Size limits of the Renovate emptyDirs. Renovate keeps repo clones and its cache in /tmp.
+  tmpSizeLimit: 3Gi
+  # /opt/containerbase is an emptyDir, so the image user needs no root group to install tools at runtime.
+  # The volume hides the copies of git and jq in the image, so they are downloaded again on each run.
+  containerbaseSizeLimit: 3Gi
+  homeSizeLimit: 1Gi
+  # The image user is 12021.
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 12021
+    runAsGroup: 12021
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
+    seccompProfile:
+      type: RuntimeDefault
+  # ephemeral-storage covers /tmp, /opt/containerbase, /home/ubuntu, the 64Mi report volume and logs.
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+      ephemeral-storage: 8Gi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+      ephemeral-storage: 8Gi
+  # Env for the token init container, such as RENOVATE_GITHUB_CLIENT_ID and the Renovate app private key secret.
+  tokenEnv: []
+  ingestResources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  # Env for the ingest container, such as DATABASE_URL.
+  ingestEnv: []
+  # Extra env for the Renovate container.
+  env: []
+  # Renovate global config, rendered as JSON.
+  config: {}
+  grafana:
+    url: ""
+    lokiDatasourceUid: ""

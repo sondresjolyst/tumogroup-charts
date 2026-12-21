@@ -1,0 +1,42 @@
+{{- if .Values.renovate.enabled }}
+{{- include "tumogroup-monitor.renovate.validate" . }}
+{{- $root := . }}
+{{- $r := .Values.renovate }}
+{{- range $index, $schedule := $r.schedules }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "tumogroup-monitor.fullname" $root }}-renovate-{{ $index }}
+  labels:
+    {{- include "tumogroup-monitor.labels" $root | nindent 4 }}
+spec:
+  schedule: {{ $schedule | quote }}
+  timeZone: {{ $r.timeZone | quote }}
+  suspend: {{ $r.suspend }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: {{ $r.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ $r.failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      {{- include "tumogroup-monitor.renovate.jobSpec" (dict "root" $root "dryRun" false) | nindent 6 }}
+{{- end }}
+---
+# Always suspended. Start a run with kubectl create job --from=cronjob/<this name>.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "tumogroup-monitor.fullname" . }}-renovate-dry-run
+  labels:
+    {{- include "tumogroup-monitor.labels" . | nindent 4 }}
+spec:
+  schedule: "0 0 1 1 *"
+  timeZone: {{ $r.timeZone | quote }}
+  suspend: true
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: {{ $r.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ $r.failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      {{- include "tumogroup-monitor.renovate.jobSpec" (dict "root" . "dryRun" true) | nindent 6 }}
+{{- end }}
