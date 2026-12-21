@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: ghcr.io/sondresjolyst/tumo-issues-app
   pullPolicy: IfNotPresent
-  tag: "v0.1.0"
+  tag: "v0.2.0@sha256:2d701cdb9ddf46183ec68800a6a7b9e88038ba91f51ebe4ebfdf4395f868f543"
 
 imagePullSecrets: []
 nameOverride: ""
