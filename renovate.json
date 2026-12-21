@@ -9,7 +9,7 @@
   "packageRules": [
     {
       "description": "The update-chart workflow sets these images and their digests",
-      "matchPackageNames": ["sondresjo/**"],
+      "matchPackageNames": ["sondresjo/**", "ghcr.io/sondresjolyst/**"],
       "enabled": false
     }
   ]
