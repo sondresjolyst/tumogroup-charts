@@ -141,6 +141,13 @@ renovate:
       ephemeral-storage: 8Gi
   # Env for the token init container, such as RENOVATE_GITHUB_CLIENT_ID and the Renovate app private key secret.
   tokenEnv: []
+  ingestResources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
   # Env for the ingest container, such as DATABASE_URL.
   ingestEnv: []
   # Extra env for the Renovate container.

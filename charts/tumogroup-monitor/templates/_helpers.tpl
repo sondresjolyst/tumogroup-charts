@@ -105,7 +105,7 @@ Stop the render when Renovate is on and a required value is missing.
 {{- end }}
 
 {{/*
-Env for the Renovate schedule, shared by the page and the ingest container.
+Env for the Renovate schedule on the page.
 */}}
 {{- define "tumogroup-monitor.renovate.scheduleEnv" -}}
 - name: RENOVATE_SCHEDULES
@@ -220,7 +220,7 @@ template:
         imagePullPolicy: {{ $root.Values.image.pullPolicy }}
         command: ["node", "job/ingest.mjs"]
         resources:
-          {{- toYaml $root.Values.cronjob.resources | nindent 10 }}
+          {{- toYaml $r.ingestResources | nindent 10 }}
         env:
           {{- include "tumogroup-monitor.env" $r.ingestEnv | nindent 10 }}
           - name: REPORT_DIR
@@ -233,7 +233,6 @@ template:
             valueFrom:
               fieldRef:
                 fieldPath: metadata.namespace
-          {{- include "tumogroup-monitor.renovate.scheduleEnv" $root | nindent 10 }}
           {{- if .dryRun }}
           - name: RENOVATE_DRY_RUN
             value: full
