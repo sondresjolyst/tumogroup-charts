@@ -8,7 +8,7 @@ strategy:
 image:
   repository: sondresjo/pyttogpanne-api
   pullPolicy: IfNotPresent
-  tag: "v1.4.1@sha256:ee6875f85d6feb0cb628e269ed69647fc244e3f427cf624a5027fff529e794c3"
+  tag: "v1.4.2@sha256:2dd80627daba906e56fb864162419de69075da824ca77b66a7ef8b86e358de12"
 
 imagePullSecrets: []
 nameOverride: ""
