@@ -8,7 +8,7 @@ strategy:
 image:
   repository: ghcr.io/sondresjolyst/tumo-issues-api
   pullPolicy: IfNotPresent
-  tag: "v0.4.0@sha256:4efd4ba9886c88d7932573558c1d33f10e2660fda5cc0ca92e40a9593eaeb8ae"
+  tag: "v0.5.0@sha256:7da0b9febe0b98fcb493a52a187fe31eaca32607006211bd9dd3ff0cde83481a"
 
 imagePullSecrets: []
 nameOverride: ""
