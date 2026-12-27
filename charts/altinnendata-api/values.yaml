@@ -8,7 +8,7 @@ strategy:
 image:
   repository: sondresjo/altinnendata-api
   pullPolicy: IfNotPresent
-  tag: "v1.27.1@sha256:7a75dc9880d3ec2b90c2ef59d4bd0e59c73d210e86969774cfc7ac2c536fa29f"
+  tag: "v1.27.2@sha256:2bdce7009965302124ff9ce4ef8956386a7a082947db6c510c6a3b58e6d7ab21"
 
 imagePullSecrets: []
 nameOverride: ""
