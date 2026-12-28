@@ -24,6 +24,10 @@ permissions: {}
 jobs:
   update-chart:
     name: Update ${{ inputs.chart_name }} chart
+    # One run per chart at a time, so a second release finds the PR the first one opened.
+    concurrency:
+      group: update-chart-${{ inputs.chart_name }}
+      cancel-in-progress: false
     runs-on: ${{ inputs.runs_on }}
     permissions:
       contents: read
@@ -74,7 +78,7 @@ jobs:
 
           echo "new_version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Create pull request
+      - name: Create or update the pull request
         env:
           GH_TOKEN: ${{ secrets.CHARTS_PAT }}
           CHART_NAME: ${{ inputs.chart_name }}
@@ -83,18 +87,50 @@ jobs:
         run: |
           set -euo pipefail
 
-          BRANCH="chore/update-$CHART_NAME-$TAG"
+          # An open update PR for this chart is reused, so two open PRs never claim the same chart
+          # version. Its branch is rebuilt from main, so the chart version stays one above the released one.
+          BRANCH="chore/update-$CHART_NAME"
+          NUMBER=""
+          OPEN_TAG=""
+          # Read into a variable first, so a failing gh stops the job instead of opening a duplicate PR.
+          PRS=$(gh pr list --repo sondresjolyst/tumogroup-charts --state open --limit 100 \
+            --json number,headRefName,isCrossRepository,title \
+            --jq '.[] | "\(.number) \(.headRefName) \(.isCrossRepository) \(.title)"')
+          while read -r number head cross title; do
+            # Older update PRs carry the tag in the branch name.
+            if [[ "$cross" == false && ( "$head" == "$BRANCH" || "$head" =~ ^chore/update-$CHART_NAME-v[0-9]+\.[0-9]+\.[0-9]+$ ) ]]; then
+              NUMBER=$number
+              BRANCH=$head
+              OPEN_TAG=${title##* }
+              break
+            fi
+          done <<< "$PRS"
+
+          # A release that reaches this step late must not take the open PR back to an older tag.
+          if [[ "$OPEN_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$OPEN_TAG" != "$TAG" ]] \
+            && [[ "$(printf '%s\n%s\n' "$OPEN_TAG" "$TAG" | sort -V | tail -n 1)" == "$OPEN_TAG" ]]; then
+            echo "PR #$NUMBER already updates $CHART_NAME to the newer $OPEN_TAG, leaving it as it is"
+            exit 0
+          fi
+
+          TITLE="chore($CHART_NAME): update to $TAG"
+          BODY="Updates \`$CHART_NAME\` image tag to \`$TAG\` and bumps chart version to \`$NEW_VERSION\`."
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add "charts/$CHART_NAME/Chart.yaml" "charts/$CHART_NAME/values.yaml"
-          git commit -m "chore: update $CHART_NAME to $TAG"
-          git push origin "$BRANCH"
+          git commit -m "$TITLE"
 
-          gh pr create \
-            --repo sondresjolyst/tumogroup-charts \
-            --title "chore: update $CHART_NAME to $TAG" \
-            --body "Updates \`$CHART_NAME\` image tag to \`$TAG\` and bumps chart version to \`$NEW_VERSION\`." \
-            --base main \
-            --head "$BRANCH"
+          # Forced also without an open PR, since a PR closed without a merge leaves its branch behind.
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          if [[ -n "$NUMBER" ]]; then
+            gh pr edit "$NUMBER" --repo sondresjolyst/tumogroup-charts --title "$TITLE" --body "$BODY"
+          else
+            gh pr create \
+              --repo sondresjolyst/tumogroup-charts \
+              --title "$TITLE" \
+              --body "$BODY" \
+              --base main \
+              --head "$BRANCH"
+          fi
