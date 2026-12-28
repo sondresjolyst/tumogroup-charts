@@ -7,7 +7,7 @@ strategy:
 image:
   repository: sondresjo/blobby-server
   pullPolicy: IfNotPresent
-  tag: "v0.5.0@sha256:ae36ef55596bd92dfbc9c39ecd97fc1192a6996df1356fa8d2acf2c36bbcbbf1"
+  tag: "v0.5.1@sha256:6ad98c69495036605f1bf3ac73a7daf6655431d523daced57d00b4474bc5ec1c"
 
 imagePullSecrets: []
 nameOverride: ""
