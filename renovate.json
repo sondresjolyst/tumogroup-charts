@@ -11,6 +11,18 @@
       "description": "The update-chart workflow sets these images and their digests",
       "matchPackageNames": ["sondresjo/**", "ghcr.io/sondresjolyst/**"],
       "enabled": false
+    },
+    {
+      "description": "A changed chart needs a new chart version, or the release workflow tries to publish the old one again",
+      "matchFileNames": ["charts/**"],
+      "bumpVersions": [
+        {
+          "name": "chart version",
+          "filePatterns": ["{{packageFileDir}}/Chart.yaml"],
+          "matchStrings": ["(?:^|\\n)version:\\s(?<version>\\S+)"],
+          "bumpType": "patch"
+        }
+      ]
     }
   ]
 }
