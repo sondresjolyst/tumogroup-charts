@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/pyttogpanne-app
   pullPolicy: IfNotPresent
-  tag: "v1.4.0@sha256:9e5c3de4deff408d6b7006c30a3bb8e8de1cd8d72f96a30e5f31b7ccdf1b79a4"
+  tag: "v1.4.1@sha256:49aea4ebcb8bd69f69a0f6974f80cdde6b1a023b8b1f22f01562d7bba12eb3a5"
 
 imagePullSecrets: []
 nameOverride: ""
