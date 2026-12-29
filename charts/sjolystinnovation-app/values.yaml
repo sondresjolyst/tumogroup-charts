@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/sjolystinnovation-app
   pullPolicy: IfNotPresent
-  tag: "v1.7.2@sha256:04c80c79a1d706d991f8c5b5120e8077ab84ed570caef935d6d92b1c1794d73d"
+  tag: "v1.7.3@sha256:b2135c011d59e861bdc03c0c2dcf8e894f0999fac8ab4b5447d49cca0204d253"
 
 imagePullSecrets: []
 nameOverride: ""
