@@ -8,8 +8,8 @@ metadata:
     {{- include (printf "%s.labels" $prefix) . | nindent 4 }}
     app.kubernetes.io/component: prepull
   annotations:
-    # Runs while the old pod still serves. A failed or timed out Job stops the upgrade or rollback before the Deployment changes.
-    helm.sh/hook: pre-upgrade,pre-rollback
+    # Runs while the old pod still serves. A failed or timed out Job stops the upgrade before the Deployment changes.
+    helm.sh/hook: pre-upgrade
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
 spec:
   completions: {{ .Values.prePull.nodes }}
