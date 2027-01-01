@@ -1,9 +1,21 @@
 replicaCount: 1
 
-# Recreate, not RollingUpdate: the API applies pending EF migrations at startup,
-# so the old pod must stop before the new one migrates the schema.
+# The old pod serves until the new one has migrated and passed readiness, so the previous
+# release must keep working on the migrated schema (MigrationSafetyTests in the API repo).
 strategy:
-  type: Recreate
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+# Keeps the old pod serving while Traefik and kube-proxy stop routing to it.
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 5
+
+# Lets a GitHub write that is running when the pod stops finish after the preStop sleep.
+terminationGracePeriodSeconds: 75
 
 image:
   repository: ghcr.io/sondresjolyst/tumo-issues-api
@@ -99,9 +111,9 @@ secretEnv: []
 #   keys:
 #     - MY_KEY
 
-# Pulls the new app image onto the nodes before an upgrade, so Recreate only stops the old pod once the image is there.
+# Pulls the new app image onto the nodes before an upgrade. Not needed with RollingUpdate, where the old pod serves during the pull.
 prePull:
-  enabled: true
+  enabled: false
   # At least the number of nodes the Deployment can run on. Pods beyond that wait and then run on a node that already has the image.
   nodes: 2
   image: "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
