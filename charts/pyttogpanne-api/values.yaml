@@ -17,7 +17,7 @@ lifecycle:
 image:
   repository: sondresjo/pyttogpanne-api
   pullPolicy: IfNotPresent
-  tag: "v1.5.3@sha256:6c42075c6b50a4ec42d5070915317e0d358ace827d677cb92c4a716c4d27f26d"
+  tag: "v1.5.4@sha256:2b1285933bb4bbb0af4f40080309170b68505b6756da662c4ed7de7d42524457"
 
 imagePullSecrets: []
 nameOverride: ""
