@@ -1,0 +1,78 @@
+{{- if .Values.prePull.enabled }}
+{{- $prefix := .Chart.Name }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include (printf "%s.fullname" $prefix) . | trunc 55 | trimSuffix "-" }}-prepull
+  labels:
+    {{- include (printf "%s.labels" $prefix) . | nindent 4 }}
+    app.kubernetes.io/component: prepull
+  annotations:
+    # Runs while the old pod still serves. A failed or timed out Job stops the upgrade before the Deployment changes.
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  completions: {{ .Values.prePull.nodes }}
+  parallelism: {{ .Values.prePull.nodes }}
+  backoffLimit: 3
+  activeDeadlineSeconds: {{ .Values.prePull.activeDeadlineSeconds }}
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      # Leaves out app.kubernetes.io/name, so selectors meant for the app's own pods never match these pods.
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: prepull
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: prepull
+          image: {{ .Values.prePull.image | quote }}
+          imagePullPolicy: IfNotPresent
+          command: ["true"]
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.prePull.resources | nindent 12 }}
+          volumeMounts:
+            - name: app-image
+              mountPath: /app-image
+              readOnly: true
+      volumes:
+        # Mounting the app image makes the kubelet pull it onto this node, where the Deployment's next pod finds it.
+        - name: app-image
+          image:
+            reference: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+            pullPolicy: {{ .Values.image.pullPolicy }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      affinity:
+        {{- with .Values.affinity.nodeAffinity }}
+        nodeAffinity:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: {{ .Release.Name }}
+                  app.kubernetes.io/component: prepull
+              # A pod of an earlier hook run stays Terminating until its pull ends, and must not block this run.
+              matchLabelKeys:
+                - batch.kubernetes.io/controller-uid
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}

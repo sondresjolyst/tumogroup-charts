@@ -86,3 +86,19 @@ tolerations: []
 affinity: {}
 
 env: []
+
+# Pulls the new app image onto the nodes before an upgrade, so Recreate only stops the old pod once the image is there.
+prePull:
+  enabled: true
+  # At least the number of nodes the Deployment can run on. Pods beyond that wait and then run on a node that already has the image.
+  nodes: 2
+  image: "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
+  # Below the 5 minute HelmRelease timeout. A slow pull keeps going on the node after the hook fails, so a later retry finds the image there.
+  activeDeadlineSeconds: 270
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      cpu: 10m
+      memory: 16Mi
