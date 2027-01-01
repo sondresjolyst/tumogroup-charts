@@ -16,6 +16,7 @@
       "description": "A changed chart needs a new chart version, or the release workflow tries to publish the old one again. One branch per chart, because the version bump only reaches the chart of the branch's first update",
       "matchFileNames": ["charts/**"],
       "additionalBranchPrefix": "{{replace '^charts/|/templates(/.*)?$' '' packageFileDir}}-",
+      "semanticCommitScope": "{{replace '^charts/|/templates(/.*)?$' '' packageFileDir}}",
       "bumpVersions": [
         {
           "name": "chart version",
