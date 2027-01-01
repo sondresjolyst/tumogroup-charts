@@ -1371,6 +1371,15 @@ entries:
     version: 1.0.0
   nstuning-api:
   - apiVersion: v2
+    created: "2027-01-01T12:47:02.732354823Z"
+    description: A Helm chart for Kubernetes
+    digest: 339f3c2ea7964bde9805b5686e6cae8a559fa9ea8b63729799423a246f38c37e
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.3/nstuning-api-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
     created: "2027-01-01T12:39:20.31876735Z"
     description: A Helm chart for Kubernetes
     digest: a139317619d3e3fcde519f5c1bf51108e472587ddc078b9e6a8b1c68adddfab6
@@ -2155,6 +2164,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-app-0.1.1/nstuning-app-0.1.1.tgz
     version: 0.1.1
   pyttogpanne-api:
+  - apiVersion: v2
+    created: "2027-01-01T12:47:02.922511219Z"
+    description: A Helm chart for Kubernetes
+    digest: ed926732c46477626ff1f19e4cb567e01946acdd4fa8e05e5c4d4e25a5a4e84b
+    name: pyttogpanne-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-api-0.2.3/pyttogpanne-api-0.2.3.tgz
+    version: 0.2.3
   - apiVersion: v2
     created: "2027-01-01T12:39:20.532089626Z"
     description: A Helm chart for Kubernetes
@@ -3187,4 +3205,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-01T12:39:20.826977001Z"
+generated: "2027-01-01T12:47:02.923829806Z"
