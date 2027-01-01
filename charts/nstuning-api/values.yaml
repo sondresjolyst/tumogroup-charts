@@ -17,7 +17,7 @@ lifecycle:
 image:
   repository: sondresjo/nstuning-api
   pullPolicy: IfNotPresent
-  tag: "v1.13.3@sha256:130ab91b51876280592368667861a783468ed43ef63170c46a5cde902e9605ce"
+  tag: "v1.13.4@sha256:9c3b1d2428da66829f165478962fef5c052186b5fd4ae4a8a141aa9b4b527e70"
 
 imagePullSecrets: []
 nameOverride: ""
