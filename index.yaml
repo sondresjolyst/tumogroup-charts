@@ -1371,6 +1371,15 @@ entries:
     version: 1.0.0
   nstuning-api:
   - apiVersion: v2
+    created: "2027-01-01T12:39:20.31876735Z"
+    description: A Helm chart for Kubernetes
+    digest: a139317619d3e3fcde519f5c1bf51108e472587ddc078b9e6a8b1c68adddfab6
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.2/nstuning-api-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     created: "2027-01-01T12:18:54.980877285Z"
     description: A Helm chart for Kubernetes
     digest: 00db299dde91ee4758dfc3ba389b1eb7d56204a555b80dac30d29324e0d4d4d2
@@ -2147,6 +2156,15 @@ entries:
     version: 0.1.1
   pyttogpanne-api:
   - apiVersion: v2
+    created: "2027-01-01T12:39:20.532089626Z"
+    description: A Helm chart for Kubernetes
+    digest: 847842032d9201c67a9fbf49e2d848f9e339b44750bb8e8f70b281c052ff4600
+    name: pyttogpanne-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-api-0.2.2/pyttogpanne-api-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     created: "2027-01-01T12:18:40.64098952Z"
     description: A Helm chart for Kubernetes
     digest: b43edc0457a50dd75cb6631cf47575ef5cd937306672dd4c43b443f3dd45cfd9
@@ -2789,6 +2807,15 @@ entries:
     version: 0.1.0
   treeclicker-api:
   - apiVersion: v2
+    created: "2027-01-01T12:39:20.826378969Z"
+    description: A Helm chart for Kubernetes
+    digest: 9ead303eb1d9593bd8039f61c4e66fde1f2ee9c205ff39d99dad469c413af9c5
+    name: treeclicker-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.2.2/treeclicker-api-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
     created: "2027-01-01T12:18:55.180017763Z"
     description: A Helm chart for Kubernetes
     digest: 22de4f2e3a965f07c43ebf7a6a56e8c6a340c708b0e5441d83ad47c5fcb5943d
@@ -3160,4 +3187,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-01T12:24:27.505827265Z"
+generated: "2027-01-01T12:39:20.826977001Z"
