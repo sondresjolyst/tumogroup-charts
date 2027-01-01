@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   altinnendata-api:
   - apiVersion: v2
+    created: "2027-01-01T10:18:31.769072687Z"
+    description: A Helm chart for Kubernetes
+    digest: f306034446fd867b600df01dafe03b4e299b3819da211a275ca7648f4669b5ed
+    name: altinnendata-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/altinnendata-api-0.2.0/altinnendata-api-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     created: "2026-12-31T21:28:34.279422557Z"
     description: A Helm chart for Kubernetes
     digest: baf4a32c3b5e13c2e7f31bdb5fc1883cc7890a41356501cfc3430df71be42aef
@@ -1093,6 +1102,16 @@ entries:
     version: 0.1.1
   blobby-server:
   - apiVersion: v2
+    created: "2027-01-01T10:18:31.954932081Z"
+    description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
+      a LoadBalancer Service
+    digest: 73572a737ee45abcc9cfe4e6c0b1d8bf77c7eb768f1130c8b58276d235bd8eaa
+    name: blobby-server
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-server-0.3.0/blobby-server-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
     created: "2026-12-28T14:18:06.841653635Z"
     description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
       a LoadBalancer Service
@@ -1342,6 +1361,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/bobby-api-1.0.0/bobby-api-1.0.0.tgz
     version: 1.0.0
   nstuning-api:
+  - apiVersion: v2
+    created: "2027-01-01T10:18:32.167495317Z"
+    description: A Helm chart for Kubernetes
+    digest: ab4cabf2ae447bd64981c44285934da7636678eaf5e27b63d654f6e206feca68
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.0/nstuning-api-0.2.0.tgz
+    version: 0.2.0
   - apiVersion: v2
     created: "2026-12-29T14:45:14.931998256Z"
     description: A Helm chart for Kubernetes
@@ -2101,6 +2129,15 @@ entries:
     version: 0.1.1
   pyttogpanne-api:
   - apiVersion: v2
+    created: "2027-01-01T10:18:32.322877372Z"
+    description: A Helm chart for Kubernetes
+    digest: 4b835fbd0366948f95faab5b39a125445f2ac97ccce1b17fb801fd73709225d0
+    name: pyttogpanne-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-api-0.2.0/pyttogpanne-api-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     created: "2026-12-29T14:34:43.531940457Z"
     description: A Helm chart for Kubernetes
     digest: 181382c8877fd0792dd26f0965bbb560f00131b4365082489bad5c92853759e1
@@ -2725,6 +2762,15 @@ entries:
     version: 0.1.0
   treeclicker-api:
   - apiVersion: v2
+    created: "2027-01-01T10:18:32.507216218Z"
+    description: A Helm chart for Kubernetes
+    digest: 5676b3a97b9314018d788276300d09364d4f2dee16c36ee1c71aa7618b217d65
+    name: treeclicker-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.2.0/treeclicker-api-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     created: "2026-12-31T23:22:37.786517829Z"
     description: A Helm chart for Kubernetes
     digest: 6ac8559841819affec90f10cf646b4d372583bc5b0f27e87a1e4d004231c3f4c
@@ -2779,6 +2825,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.1.0/treeclicker-api-0.1.0.tgz
     version: 0.1.0
   tumo-issues-api:
+  - apiVersion: v2
+    created: "2027-01-01T10:18:32.658136713Z"
+    description: A Helm chart for Kubernetes
+    digest: 33ab33116aa2ecbeb83194111d65228632f63084e82a260871464e4d21f24fae
+    name: tumo-issues-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-api-0.2.0/tumo-issues-api-0.2.0.tgz
+    version: 0.2.0
   - apiVersion: v2
     created: "2026-12-29T11:20:30.542755395Z"
     description: A Helm chart for Kubernetes
@@ -3069,4 +3124,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-31T23:22:37.78721013Z"
+generated: "2027-01-01T10:18:32.658804187Z"
