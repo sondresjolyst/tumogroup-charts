@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/altinnendata-app
   pullPolicy: IfNotPresent
-  tag: "v1.29.0@sha256:bd70d4d53ff7b3b2f0737d3cc3ac33487e7d35f0660fff833df5413e341a8cb2"
+  tag: "v1.29.1@sha256:d8b43899da06a8f09f9cac8a8c8d9aee0012c877faf1c28a2bc6cd2ba88987ab"
 
 imagePullSecrets: []
 nameOverride: ""
