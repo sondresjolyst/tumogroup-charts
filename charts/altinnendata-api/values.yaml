@@ -17,7 +17,7 @@ lifecycle:
 image:
   repository: sondresjo/altinnendata-api
   pullPolicy: IfNotPresent
-  tag: "v1.30.2@sha256:852a85664ae73c254058f43c4bec3aa5c5821c13237dfa6a83fd817fce966f40"
+  tag: "v1.30.3@sha256:4c2700f47f9d808a24ce7b5362aa44485ad389c8d46b37eeda948785a850ef35"
 
 imagePullSecrets: []
 nameOverride: ""
