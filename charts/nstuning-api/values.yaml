@@ -101,9 +101,9 @@ prePull:
   enabled: true
   # At least the number of nodes the Deployment can run on. Pods beyond that wait and then run on a node that already has the image.
   nodes: 2
-  image: "busybox:1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
-  # Below the 15 minute HelmRelease timeout, so a stuck pull fails the hook before Helm gives up on it.
-  activeDeadlineSeconds: 840
+  image: "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
+  # Below the 5 minute HelmRelease timeout. A slow pull keeps going on the node after the hook fails, so a later retry finds the image there.
+  activeDeadlineSeconds: 270
   resources:
     requests:
       cpu: 10m

@@ -8,8 +8,8 @@ metadata:
     {{- include (printf "%s.labels" $prefix) . | nindent 4 }}
     app.kubernetes.io/component: prepull
   annotations:
-    # Runs while the old pod still serves. A failed or timed out Job stops the upgrade before the Deployment changes.
-    helm.sh/hook: pre-upgrade
+    # Runs while the old pod still serves. A failed or timed out Job stops the upgrade or rollback before the Deployment changes.
+    helm.sh/hook: pre-upgrade,pre-rollback
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
 spec:
   completions: {{ .Values.prePull.nodes }}
@@ -19,7 +19,7 @@ spec:
   ttlSecondsAfterFinished: 3600
   template:
     metadata:
-      # Leaves out app.kubernetes.io/name, so the Service and the PodDisruptionBudget never select these pods.
+      # Leaves out app.kubernetes.io/name, so selectors meant for the app's own pods never match these pods.
       labels:
         app.kubernetes.io/instance: {{ .Release.Name }}
         app.kubernetes.io/component: prepull
@@ -68,6 +68,9 @@ spec:
                 matchLabels:
                   app.kubernetes.io/instance: {{ .Release.Name }}
                   app.kubernetes.io/component: prepull
+              # A pod of an earlier hook run stays Terminating until its pull ends, and must not block this run.
+              matchLabelKeys:
+                - batch.kubernetes.io/controller-uid
       {{- with .Values.tolerations }}
       tolerations:
         {{- toYaml . | nindent 8 }}
