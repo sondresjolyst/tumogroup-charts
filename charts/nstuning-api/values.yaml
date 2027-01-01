@@ -1,12 +1,18 @@
 replicaCount: 1
 
-# The old pod serves until the new one has migrated and passed readiness, so each
-# migration must run against the previous release (MigrationSafetyTests in the API repo).
+# The old pod serves until the new one has migrated and passed readiness, so the previous
+# release must keep working on the migrated schema (MigrationSafetyTests in the API repo).
 strategy:
   type: RollingUpdate
   rollingUpdate:
     maxSurge: 1
     maxUnavailable: 0
+
+# Keeps the old pod serving while Traefik and kube-proxy stop routing to it.
+lifecycle:
+  preStop:
+    sleep:
+      seconds: 5
 
 image:
   repository: sondresjo/nstuning-api
