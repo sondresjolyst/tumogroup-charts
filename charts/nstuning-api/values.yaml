@@ -1,9 +1,12 @@
 replicaCount: 1
 
-# Recreate, not RollingUpdate: the API applies pending EF migrations at startup,
-# so the old pod must stop before the new one migrates the schema.
+# The old pod serves until the new one has migrated and passed readiness, so each
+# migration must run against the previous release (MigrationSafetyTests in the API repo).
 strategy:
-  type: Recreate
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
 
 image:
   repository: sondresjo/nstuning-api
@@ -96,9 +99,9 @@ affinity: {}
 
 env: []
 
-# Pulls the new app image onto the nodes before an upgrade, so Recreate only stops the old pod once the image is there.
+# Off with RollingUpdate: the old pod keeps serving while the new pod pulls its image.
 prePull:
-  enabled: true
+  enabled: false
   # At least the number of nodes the Deployment can run on. Pods beyond that wait and then run on a node that already has the image.
   nodes: 2
   image: "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
