@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   altinnendata-api:
   - apiVersion: v2
+    created: "2027-01-01T17:26:33.093744206Z"
+    description: A Helm chart for Kubernetes
+    digest: f21bcc5b36a302161b68cc37619d3899145b964e4b584aa4dda438d3824f944f
+    name: altinnendata-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/altinnendata-api-0.2.5/altinnendata-api-0.2.5.tgz
+    version: 0.2.5
+  - apiVersion: v2
     created: "2027-01-01T13:29:45.244216921Z"
     description: A Helm chart for Kubernetes
     digest: 22f93f4d67f332a407fd29966fe5bacbe83d78b416425bda683ec11a78bd463c
@@ -597,6 +606,15 @@ entries:
     version: 0.1.1
   altinnendata-app:
   - apiVersion: v2
+    created: "2027-01-01T17:26:33.29982985Z"
+    description: A Helm chart for Kubernetes
+    digest: 5352e38485c764b623753e41d72b03eaef7cf8e523fb5900876e0cd9e08a532d
+    name: altinnendata-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/altinnendata-app-0.1.60/altinnendata-app-0.1.60.tgz
+    version: 0.1.60
+  - apiVersion: v2
     created: "2026-12-31T21:28:46.113517319Z"
     description: A Helm chart for Kubernetes
     digest: bcca15e4d9786823643513e01ef71d64c5496ee74619334a18d80126dcdae66f
@@ -1129,6 +1147,16 @@ entries:
     version: 0.1.1
   blobby-server:
   - apiVersion: v2
+    created: "2027-01-01T17:26:33.460883712Z"
+    description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
+      a LoadBalancer Service
+    digest: 8d799bddf1db983a882d83bf7d2ec1fcff811ad395406d1dab7ff95dd1f03c79
+    name: blobby-server
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-server-0.3.1/blobby-server-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
     created: "2027-01-01T10:18:31.954932081Z"
     description: Blobby Volley 2 dedicated server for the LAN tournament, on UDP behind
       a LoadBalancer Service
@@ -1209,6 +1237,16 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-server-0.1.0/blobby-server-0.1.0.tgz
     version: 0.1.0
   blobby-volley-tournament:
+  - apiVersion: v2
+    created: "2027-01-01T17:26:33.664160797Z"
+    description: Next.js site for the Blobby Volley LAN tournament, with database
+      migrations in an init container
+    digest: a8165e2a7d46f6c7e6fcb211277bb8b8bebc37f248b284772760d1cc00f6c945
+    name: blobby-volley-tournament
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/blobby-volley-tournament-0.1.15/blobby-volley-tournament-0.1.15.tgz
+    version: 0.1.15
   - apiVersion: v2
     created: "2026-12-29T11:17:41.641581004Z"
     description: Next.js site for the Blobby Volley LAN tournament, with database
@@ -1361,6 +1399,15 @@ entries:
     version: 0.1.0
   bobby-api:
   - apiVersion: v2
+    created: "2027-01-01T17:26:33.895494581Z"
+    description: A Helm chart for Kubernetes
+    digest: 090c76630f2e577a346761b3d838e5c1bef84be0fe80102b8888ecc49342eb06
+    name: bobby-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/bobby-api-1.0.3/bobby-api-1.0.3.tgz
+    version: 1.0.3
+  - apiVersion: v2
     created: "2026-12-20T10:30:11.918395334Z"
     description: A Helm chart for Kubernetes
     digest: 471fc31df93572c332451312a5eef7b5ab59eb01be5d0e71f2783fd753b3b634
@@ -1388,6 +1435,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/bobby-api-1.0.0/bobby-api-1.0.0.tgz
     version: 1.0.0
   nstuning-api:
+  - apiVersion: v2
+    created: "2027-01-01T17:26:34.0927288Z"
+    description: A Helm chart for Kubernetes
+    digest: dc627c1ec784727265f2f8628d8d708c94a3ff2da839127e5d616bec591e109a
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.5/nstuning-api-0.2.5.tgz
+    version: 0.2.5
   - apiVersion: v2
     created: "2027-01-01T13:29:57.939460801Z"
     description: A Helm chart for Kubernetes
@@ -1813,6 +1869,15 @@ entries:
     version: 0.1.1
   nstuning-app:
   - apiVersion: v2
+    created: "2027-01-01T17:26:34.269799313Z"
+    description: A Helm chart for Kubernetes
+    digest: 987ab5076eda0647154709f2f2c3a9e4a69fe51bc4b63b4c6e684092a1578f16
+    name: nstuning-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-app-0.1.43/nstuning-app-0.1.43.tgz
+    version: 0.1.43
+  - apiVersion: v2
     created: "2026-12-29T11:18:19.286742443Z"
     description: A Helm chart for Kubernetes
     digest: 18479817593c0594faaf02dd334551c9873732a37bf029720457c38e6fdb5b20
@@ -2192,6 +2257,15 @@ entries:
     version: 0.1.1
   pyttogpanne-api:
   - apiVersion: v2
+    created: "2027-01-01T17:26:34.502424471Z"
+    description: A Helm chart for Kubernetes
+    digest: 9dc70614a8dd99e29d2e7f9f7548063a5bc8acace0600df8825aa8fc61034904
+    name: pyttogpanne-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-api-0.2.5/pyttogpanne-api-0.2.5.tgz
+    version: 0.2.5
+  - apiVersion: v2
     created: "2027-01-01T13:29:31.605746557Z"
     description: A Helm chart for Kubernetes
     digest: d4b4d0c3ed28cf90f4241321981272ffd236dbfa73d3cfbff43ed38fa1724c59
@@ -2454,6 +2528,15 @@ entries:
     version: 0.1.0
   pyttogpanne-app:
   - apiVersion: v2
+    created: "2027-01-01T17:26:34.677089434Z"
+    description: A Helm chart for Kubernetes
+    digest: a48d4b8f75d2201943901250fdbaa1982f19a99b3b0ebd6f72c96f1e21a13faa
+    name: pyttogpanne-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-app-0.1.22/pyttogpanne-app-0.1.22.tgz
+    version: 0.1.22
+  - apiVersion: v2
     created: "2026-12-29T11:20:52.606993575Z"
     description: A Helm chart for Kubernetes
     digest: c171648c4ee3cccbe2218d666839b36843b1603a4a3eb794caf114cc29546eb3
@@ -2652,6 +2735,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/pyttogpanne-app-0.1.0/pyttogpanne-app-0.1.0.tgz
     version: 0.1.0
   sjolystinnovation-app:
+  - apiVersion: v2
+    created: "2027-01-01T17:26:34.848242914Z"
+    description: A Helm chart for Kubernetes
+    digest: 27be207369b195837b28067d3b0467577923f6cf14eae6b71b39a6b44bde5ce3
+    name: sjolystinnovation-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/sjolystinnovation-app-0.1.23/sjolystinnovation-app-0.1.23.tgz
+    version: 0.1.23
   - apiVersion: v2
     created: "2026-12-29T11:18:02.540093712Z"
     description: A Helm chart for Kubernetes
@@ -2861,6 +2953,15 @@ entries:
     version: 0.1.0
   treeclicker-api:
   - apiVersion: v2
+    created: "2027-01-01T17:26:35.018827816Z"
+    description: A Helm chart for Kubernetes
+    digest: b5a9d5ee257d301274daf25ea518cf313e390d44b9de32e6d6c7ca92f7a48805
+    name: treeclicker-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.2.3/treeclicker-api-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
     created: "2027-01-01T12:39:20.826378969Z"
     description: A Helm chart for Kubernetes
     digest: 9ead303eb1d9593bd8039f61c4e66fde1f2ee9c205ff39d99dad469c413af9c5
@@ -2942,6 +3043,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.1.0/treeclicker-api-0.1.0.tgz
     version: 0.1.0
   tumo-issues-api:
+  - apiVersion: v2
+    created: "2027-01-01T17:26:35.201715088Z"
+    description: A Helm chart for Kubernetes
+    digest: 1baf051b4494b0e6a33b94779b5c10e3b0aaa0cd9868b9e7ac4c1b0678f6ae23
+    name: tumo-issues-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-api-0.2.2/tumo-issues-api-0.2.2.tgz
+    version: 0.2.2
   - apiVersion: v2
     created: "2027-01-01T12:49:47.087326185Z"
     description: A Helm chart for Kubernetes
@@ -3042,6 +3152,15 @@ entries:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-api-0.1.0/tumo-issues-api-0.1.0.tgz
     version: 0.1.0
   tumo-issues-app:
+  - apiVersion: v2
+    created: "2027-01-01T17:26:35.381871556Z"
+    description: A Helm chart for Kubernetes
+    digest: f3ac70e63fe60eae25c4400213b7ffec64165fb7cf8fd34c4b0f9e23bde5050e
+    name: tumo-issues-app
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumo-issues-app-0.1.13/tumo-issues-app-0.1.13.tgz
+    version: 0.1.13
   - apiVersion: v2
     created: "2027-01-01T12:49:21.489019447Z"
     description: A Helm chart for Kubernetes
@@ -3161,6 +3280,15 @@ entries:
     version: 0.1.0
   tumogroup-monitor:
   - apiVersion: v2
+    created: "2027-01-01T17:26:35.583570697Z"
+    description: Next.js status page and refresh CronJob for tumogroup-monitor
+    digest: d5aac393b9200773a5adda933d6b0578c0b21b4fba38443d3ee63dd8229d841d
+    name: tumogroup-monitor
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.2.4/tumogroup-monitor-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
     created: "2026-12-28T14:42:14.02104261Z"
     description: Next.js status page and refresh CronJob for tumogroup-monitor
     digest: 67fa741044a4a7faa7495ba541a5957aa174a57b8f34c78af256db5fa7470583
@@ -3259,4 +3387,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-01T13:29:57.940402011Z"
+generated: "2027-01-01T17:26:35.584800551Z"
