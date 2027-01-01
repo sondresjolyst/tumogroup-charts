@@ -1389,6 +1389,15 @@ entries:
     version: 1.0.0
   nstuning-api:
   - apiVersion: v2
+    created: "2027-01-01T13:29:57.939460801Z"
+    description: A Helm chart for Kubernetes
+    digest: f061c22f588a19ed411ec8bdcd9ea17b3177dde4b6146b820e22efce92ef7562
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.4/nstuning-api-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
     created: "2027-01-01T12:47:02.732354823Z"
     description: A Helm chart for Kubernetes
     digest: 339f3c2ea7964bde9805b5686e6cae8a559fa9ea8b63729799423a246f38c37e
@@ -3250,4 +3259,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-01T13:29:45.245210263Z"
+generated: "2027-01-01T13:29:57.940402011Z"
