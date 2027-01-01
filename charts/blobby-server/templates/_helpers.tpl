@@ -116,6 +116,14 @@ Render the secretEnv short form. Each key becomes a variable of the same name, r
 */}}
 {{- define "blobby-server.secretEnv" -}}
 {{- range . }}
+{{- if and (hasKey . "secretName") (not (kindIs "string" .secretName)) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- range .keys }}
+{{- if not (kindIs "string" .) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- end }}
 {{- if and .keys (not .secretName) }}
 {{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
 {{- end }}
@@ -124,11 +132,11 @@ Render the secretEnv short form. Each key becomes a variable of the same name, r
 {{- if eq . "BLOBBY_PORT" }}
 {{- fail "set server.port instead of BLOBBY_PORT in secretEnv" }}
 {{- end }}
-- name: {{ . }}
+- name: {{ . | quote }}
   valueFrom:
     secretKeyRef:
-      key: {{ . }}
-      name: {{ $secretName }}
+      key: {{ . | quote }}
+      name: {{ $secretName | quote }}
 {{- end }}
 {{- end }}
 {{- end }}

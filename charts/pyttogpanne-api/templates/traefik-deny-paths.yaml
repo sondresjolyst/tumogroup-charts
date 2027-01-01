@@ -1,37 +1,50 @@
-{{- $traefik := .Values.ingress.traefik | default dict }}
-{{- if and .Values.ingress.enabled $traefik.denyPaths }}
-{{- $fullName := include "pyttogpanne-api.fullname" . }}
-{{- $name := printf "%s-deny-paths" $fullName }}
-{{- if not .Values.ingress.hosts }}
-{{- fail "ingress.traefik.denyPaths needs at least one host in ingress.hosts" }}
+{{- $traefik := .Values.ingress.traefik | default dict -}}
+{{- $denyPaths := $traefik.denyPaths -}}
+{{- if and .Values.ingress.enabled $denyPaths -}}
+{{- $fullName := include "pyttogpanne-api.fullname" . -}}
+{{- $hosts := list -}}
+{{- range $index, $item := .Values.ingress.hosts }}
+{{- $host := $item.host }}
+{{- if not (kindIs "string" $host) }}
+{{- fail (printf "ingress.hosts[%d].host must be a non-empty string without * or a backtick" $index) }}
 {{- end }}
-{{- $tlsSecret := "" }}
-{{- with .Values.ingress.tls }}
-{{- $tlsSecret = (first .).secretName }}
+{{- if or (eq $host "") (contains "*" $host) (contains "`" $host) }}
+{{- fail (printf "ingress.hosts[%d].host must be a non-empty string without * or a backtick" $index) }}
 {{- end }}
-{{- if not $tlsSecret }}
-{{- fail "ingress.traefik.denyPaths needs a secretName in the first ingress.tls entry" }}
+{{- $hosts = append $hosts (printf "Host(`%s`)" $host) }}
 {{- end }}
-{{- $hosts := list }}
-{{- range .Values.ingress.hosts }}
-{{- $hosts = append $hosts (printf "Host(`%s`)" .host) }}
+{{- if not $hosts }}
+{{- fail "ingress.traefik.denyPaths needs at least one entry in ingress.hosts" }}
 {{- end }}
-{{- $paths := list }}
-{{- range $traefik.denyPaths }}
-{{- $paths = append $paths (printf "PathPrefix(`%s`)" .) }}
+{{- $paths := list -}}
+{{- range $index, $path := $denyPaths }}
+{{- if not (kindIs "string" $path) }}
+{{- fail (printf "ingress.traefik.denyPaths[%d] must be a string that starts with / and has no backtick" $index) }}
 {{- end }}
-{{- $hostMatch := join " || " $hosts }}
+{{- if or (not (hasPrefix "/" $path)) (contains "`" $path) }}
+{{- fail (printf "ingress.traefik.denyPaths[%d] must be a string that starts with / and has no backtick" $index) }}
+{{- end }}
+{{- $paths = append $paths (printf "PathRegexp(`(?i)^%s`)" (regexQuoteMeta $path)) }}
+{{- end }}
+{{- $tls := dict -}}
+{{- if .Values.ingress.tls }}
+{{- $tls = first .Values.ingress.tls | default dict }}
+{{- end }}
+{{- if not $tls.secretName }}
+{{- fail "ingress.traefik.denyPaths needs ingress.tls[0].secretName" }}
+{{- end }}
+{{- $hostMatch := join " || " $hosts -}}
 {{- if gt (len $hosts) 1 }}
 {{- $hostMatch = printf "(%s)" $hostMatch }}
 {{- end }}
-{{- $pathMatch := join " || " $paths }}
+{{- $pathMatch := join " || " $paths -}}
 {{- if gt (len $paths) 1 }}
 {{- $pathMatch = printf "(%s)" $pathMatch }}
 {{- end }}
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: {{ $name }}
+  name: {{ $fullName }}-deny-paths
   labels:
     {{- include "pyttogpanne-api.labels" . | nindent 4 }}
 spec:
@@ -43,7 +56,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: {{ $name }}
+  name: {{ $fullName }}-deny-paths
   labels:
     {{- include "pyttogpanne-api.labels" . | nindent 4 }}
 spec:
@@ -52,13 +65,13 @@ spec:
   routes:
     - kind: Rule
       match: {{ printf "%s && %s" $hostMatch $pathMatch | quote }}
-      # Above the router the Ingress creates for the same host at /.
+      # Above the router that the Ingress creates for the same hosts.
       priority: 100
       middlewares:
-        - name: {{ $name }}
+        - name: {{ $fullName }}-deny-paths
       services:
         - name: {{ $fullName }}
           port: {{ .Values.service.port }}
   tls:
-    secretName: {{ $tlsSecret }}
+    secretName: {{ $tls.secretName | quote }}
 {{- end }}

@@ -61,7 +61,7 @@ ingress:
   className: "nginx"
   annotations: {}
   hosts: []
-  # An entry without hosts covers every host in ingress.hosts.
+  # A tls entry without hosts covers every host above.
   tls: []
 
 resources:
@@ -80,8 +80,8 @@ affinity: {}
 
 env: []
 
-# Short form for variables read from a secret. Each key becomes a variable of the same name.
-# These come before the env entries.
+# Each key becomes an env entry with the same name, read from that key in the secret. These come before the env entries.
+# Keys and secretName must be strings, so quote a value such as "NO" or "123".
 secretEnv: []
 # - secretName: my-secrets
 #   keys:

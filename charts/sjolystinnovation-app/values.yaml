@@ -65,14 +65,14 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
-  # An entry without hosts covers every host in ingress.hosts.
+  # A tls entry without hosts covers every host above.
   tls: []
   traefik:
-    # Other hosts that send every request to the first ingress host with a permanent redirect.
-    # Needs Traefik. tlsSecretName is a TLS secret in the release namespace that covers the host.
+    # Hosts that redirect permanently to the first host above, keeping the path. Needs the Traefik CRDs.
+    # Each item needs a TLS secret that is in the release namespace. Renders nothing when ingress is disabled.
     redirectFrom: []
     # - host: example.com
-    #   tlsSecretName: example-wildcard-tls-cert
+    #   tlsSecretName: example-tls
 
 resources: {}
 
@@ -84,8 +84,8 @@ affinity: {}
 
 env: []
 
-# Short form for variables read from a secret. Each key becomes a variable of the same name.
-# These come before the env entries.
+# Each key becomes an env entry with the same name, read from that key in the secret. These come before the env entries.
+# Keys and secretName must be strings, so quote a value such as "NO" or "123".
 secretEnv: []
 # - secretName: my-secrets
 #   keys:

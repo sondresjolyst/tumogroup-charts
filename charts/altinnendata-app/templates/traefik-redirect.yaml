@@ -1,25 +1,42 @@
-{{- $traefik := .Values.ingress.traefik | default dict }}
-{{- if and .Values.ingress.enabled $traefik.redirectFrom }}
-{{- $root := . }}
-{{- $fullName := include "altinnendata-app.fullname" . }}
+{{- $traefik := .Values.ingress.traefik | default dict -}}
+{{- $redirectFrom := $traefik.redirectFrom -}}
+{{- if and .Values.ingress.enabled $redirectFrom -}}
+{{- $fullName := include "altinnendata-app.fullname" . -}}
 {{- if not .Values.ingress.hosts }}
-{{- fail "ingress.traefik.redirectFrom needs at least one host in ingress.hosts" }}
+{{- fail "ingress.traefik.redirectFrom needs at least one entry in ingress.hosts" }}
 {{- end }}
-{{- $target := (first .Values.ingress.hosts).host }}
-{{- range $index, $item := $traefik.redirectFrom }}
-{{- $name := printf "%s-redirect-%d" $fullName $index }}
-{{- $host := required (printf "ingress.traefik.redirectFrom[%d].host is required" $index) $item.host }}
-{{- $tlsSecret := required (printf "ingress.traefik.redirectFrom[%d].tlsSecretName is required" $index) $item.tlsSecretName }}
-{{- if eq $host $target }}
-{{- fail (printf "ingress.traefik.redirectFrom[%d].host %s is the first ingress host, so the redirect would loop" $index $host) }}
+{{- $target := (first .Values.ingress.hosts).host -}}
+{{- if not (kindIs "string" $target) }}
+{{- fail "ingress.hosts[0].host must be a non-empty string without * or a backtick" }}
+{{- end }}
+{{- if or (eq $target "") (contains "*" $target) (contains "`" $target) }}
+{{- fail "ingress.hosts[0].host must be a non-empty string without * or a backtick" }}
+{{- end }}
+{{- $ingressHosts := list -}}
+{{- range .Values.ingress.hosts }}
+{{- $ingressHosts = append $ingressHosts (.host | toString | lower) }}
+{{- end }}
+{{- range $index, $item := $redirectFrom }}
+{{- $host := $item.host }}
+{{- if not (kindIs "string" $host) }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d].host must be a non-empty string without * or a backtick" $index) }}
+{{- end }}
+{{- if or (eq $host "") (contains "*" $host) (contains "`" $host) }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d].host must be a non-empty string without * or a backtick" $index) }}
+{{- end }}
+{{- if has (lower $host) $ingressHosts }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d].host is already an ingress host" $index) }}
+{{- end }}
+{{- if not $item.tlsSecretName }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d] needs tlsSecretName" $index) }}
 {{- end }}
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: {{ $name }}
+  name: {{ $fullName }}-redirect-{{ $index }}
   labels:
-    {{- include "altinnendata-app.labels" $root | nindent 4 }}
+    {{- include "altinnendata-app.labels" $ | nindent 4 }}
 spec:
   redirectRegex:
     regex: "^https?://[^/]+/(.*)"
@@ -29,9 +46,9 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: {{ $name }}
+  name: {{ $fullName }}-redirect-{{ $index }}
   labels:
-    {{- include "altinnendata-app.labels" $root | nindent 4 }}
+    {{- include "altinnendata-app.labels" $ | nindent 4 }}
 spec:
   entryPoints:
     - websecure
@@ -39,11 +56,11 @@ spec:
     - kind: Rule
       match: {{ printf "Host(`%s`)" $host | quote }}
       middlewares:
-        - name: {{ $name }}
+        - name: {{ $fullName }}-redirect-{{ $index }}
       services:
         - name: noop@internal
           kind: TraefikService
   tls:
-    secretName: {{ $tlsSecret }}
+    secretName: {{ $item.tlsSecretName | quote }}
 {{- end }}
 {{- end }}
