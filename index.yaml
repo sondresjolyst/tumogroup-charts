@@ -1362,6 +1362,15 @@ entries:
     version: 1.0.0
   nstuning-api:
   - apiVersion: v2
+    created: "2027-01-01T12:18:54.980877285Z"
+    description: A Helm chart for Kubernetes
+    digest: 00db299dde91ee4758dfc3ba389b1eb7d56204a555b80dac30d29324e0d4d4d2
+    name: nstuning-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/nstuning-api-0.2.1/nstuning-api-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
     created: "2027-01-01T10:18:32.167495317Z"
     description: A Helm chart for Kubernetes
     digest: ab4cabf2ae447bd64981c44285934da7636678eaf5e27b63d654f6e206feca68
@@ -2771,6 +2780,15 @@ entries:
     version: 0.1.0
   treeclicker-api:
   - apiVersion: v2
+    created: "2027-01-01T12:18:55.180017763Z"
+    description: A Helm chart for Kubernetes
+    digest: 22de4f2e3a965f07c43ebf7a6a56e8c6a340c708b0e5441d83ad47c5fcb5943d
+    name: treeclicker-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.2.1/treeclicker-api-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
     created: "2027-01-01T10:18:32.507216218Z"
     description: A Helm chart for Kubernetes
     digest: 5676b3a97b9314018d788276300d09364d4f2dee16c36ee1c71aa7618b217d65
@@ -3133,4 +3151,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-01T12:18:40.641661628Z"
+generated: "2027-01-01T12:18:55.181159092Z"
