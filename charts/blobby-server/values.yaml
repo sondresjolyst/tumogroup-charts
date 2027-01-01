@@ -79,6 +79,13 @@ affinity: {}
 # BLOBBY_PORT comes from server.port, so do not set it here.
 env: []
 
+# Each key becomes an env entry with the same name, read from that key in the secret. These come before the env entries.
+# Keys and secretName must be strings, so quote a value such as "NO" or "123".
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY
+
 # Pulls the new app image onto the nodes before an upgrade, so Recreate only stops the old pod once the image is there.
 prePull:
   enabled: true

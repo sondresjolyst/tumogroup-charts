@@ -43,6 +43,9 @@ spec:
               resources:
                 {{- toYaml .Values.cronjob.resources | nindent 16 }}
               env:
+                {{- with .Values.cronjob.secretEnv }}
+                {{- include "tumogroup-monitor.secretEnv" . | trim | nindent 16 }}
+                {{- end }}
                 {{- include "tumogroup-monitor.env" .Values.cronjob.env | nindent 16 }}
               volumeMounts:
                 - name: tmp

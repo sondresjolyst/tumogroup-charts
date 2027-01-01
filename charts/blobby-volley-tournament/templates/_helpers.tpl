@@ -79,3 +79,30 @@ Render a list of env entries. Each entry has a value or a secretKeyRef.
   {{- end }}
 {{- end }}
 {{- end }}
+
+{{/*
+Render the secretEnv short form. Each key becomes a variable of the same name, read from that key of the secret.
+*/}}
+{{- define "blobby-volley-tournament.secretEnv" -}}
+{{- range . }}
+{{- if and (hasKey . "secretName") (not (kindIs "string" .secretName)) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- range .keys }}
+{{- if not (kindIs "string" .) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- end }}
+{{- if and .keys (not .secretName) }}
+{{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+{{- end }}
+{{- $secretName := .secretName }}
+{{- range .keys }}
+- name: {{ . | quote }}
+  valueFrom:
+    secretKeyRef:
+      key: {{ . | quote }}
+      name: {{ $secretName | quote }}
+{{- end }}
+{{- end }}
+{{- end }}

@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/bobby-api
   pullPolicy: IfNotPresent
-  tag: "latest"
+  tag: "v1.0.3@sha256:90dd7eda2c5ef71f8769d32333467f6416415b69b553af874beff72f97c741a4"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -32,7 +32,12 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+  # A tls entry without hosts covers every host above.
   tls: []
+  traefik:
+    # Path prefixes that answer 403 from outside, matched without regard to case. "/health" also covers "/healthz".
+    # Needs an ingress.tls entry with a secret, and the Traefik CRDs. Renders nothing when ingress is disabled.
+    denyPaths: []
 
 resources: {}
 
@@ -43,3 +48,10 @@ tolerations: []
 affinity: {}
 
 env: []
+
+# Each key becomes an env entry with the same name, read from that key in the secret. These come before the env entries.
+# Keys and secretName must be strings, so quote a value such as "NO" or "123".
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY

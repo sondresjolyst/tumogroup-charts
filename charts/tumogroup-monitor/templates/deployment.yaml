@@ -52,6 +52,9 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           command: ["node", "server.js"]
           env:
+            {{- with .Values.secretEnv }}
+            {{- include "tumogroup-monitor.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- include "tumogroup-monitor.env" .Values.env | nindent 12 }}
             {{- if .Values.renovate.enabled }}
             {{- include "tumogroup-monitor.renovate.scheduleEnv" . | nindent 12 }}

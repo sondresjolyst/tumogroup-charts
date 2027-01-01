@@ -47,6 +47,9 @@ spec:
           env:
             - name: BLOBBY_PORT
               value: {{ include "blobby-server.port" . | quote }}
+            {{- with .Values.secretEnv }}
+            {{- include "blobby-server.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- with .Values.env }}
             {{- include "blobby-server.env" . | nindent 12 }}
             {{- end }}

@@ -60,3 +60,30 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Render the secretEnv short form. Each key becomes a variable of the same name, read from that key of the secret.
+*/}}
+{{- define "nstuning-app.secretEnv" -}}
+{{- range . }}
+{{- if and (hasKey . "secretName") (not (kindIs "string" .secretName)) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- range .keys }}
+{{- if not (kindIs "string" .) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- end }}
+{{- if and .keys (not .secretName) }}
+{{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+{{- end }}
+{{- $secretName := .secretName }}
+{{- range .keys }}
+- name: {{ . | quote }}
+  valueFrom:
+    secretKeyRef:
+      key: {{ . | quote }}
+      name: {{ $secretName | quote }}
+{{- end }}
+{{- end }}
+{{- end }}

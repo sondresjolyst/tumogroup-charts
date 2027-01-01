@@ -90,11 +90,11 @@ Stop the render when Renovate is on and a required value is missing.
 {{- if not $r.schedules }}
 {{- fail "renovate.schedules needs at least one cron schedule when renovate.enabled is true" }}
 {{- end }}
-{{- if not $r.tokenEnv }}
-{{- fail "renovate.tokenEnv is required when renovate.enabled is true" }}
+{{- if not (or $r.tokenEnv $r.tokenSecretEnv) }}
+{{- fail "renovate.tokenEnv or renovate.tokenSecretEnv is required when renovate.enabled is true" }}
 {{- end }}
-{{- if not $r.ingestEnv }}
-{{- fail "renovate.ingestEnv is required when renovate.enabled is true" }}
+{{- if not (or $r.ingestEnv $r.ingestSecretEnv) }}
+{{- fail "renovate.ingestEnv or renovate.ingestSecretEnv is required when renovate.enabled is true" }}
 {{- end }}
 {{- if not $r.config }}
 {{- fail "renovate.config is required when renovate.enabled is true" }}
@@ -153,6 +153,9 @@ template:
         env:
           - name: RENOVATE_TOKEN_FILE
             value: /run/renovate-token/token
+          {{- with $r.tokenSecretEnv }}
+          {{- include "tumogroup-monitor.secretEnv" . | trim | nindent 10 }}
+          {{- end }}
           {{- include "tumogroup-monitor.env" $r.tokenEnv | nindent 10 }}
         volumeMounts:
           - name: renovate-token
@@ -196,6 +199,9 @@ template:
           - name: RENOVATE_DRY_RUN
             value: full
           {{- end }}
+          {{- with $r.secretEnv }}
+          {{- include "tumogroup-monitor.secretEnv" . | trim | nindent 10 }}
+          {{- end }}
           {{- include "tumogroup-monitor.env" $r.env | nindent 10 }}
         volumeMounts:
           - name: renovate-token
@@ -222,6 +228,9 @@ template:
         resources:
           {{- toYaml $r.ingestResources | nindent 10 }}
         env:
+          {{- with $r.ingestSecretEnv }}
+          {{- include "tumogroup-monitor.secretEnv" . | trim | nindent 10 }}
+          {{- end }}
           {{- include "tumogroup-monitor.env" $r.ingestEnv | nindent 10 }}
           - name: REPORT_DIR
             value: /report
@@ -281,4 +290,31 @@ template:
     tolerations:
       {{- toYaml . | nindent 6 }}
     {{- end }}
+{{- end }}
+
+{{/*
+Render the secretEnv short form. Each key becomes a variable of the same name, read from that key of the secret.
+*/}}
+{{- define "tumogroup-monitor.secretEnv" -}}
+{{- range . }}
+{{- if and (hasKey . "secretName") (not (kindIs "string" .secretName)) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- range .keys }}
+{{- if not (kindIs "string" .) }}
+{{- fail "secretEnv keys and secretName must be quoted strings" }}
+{{- end }}
+{{- end }}
+{{- if and .keys (not .secretName) }}
+{{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+{{- end }}
+{{- $secretName := .secretName }}
+{{- range .keys }}
+- name: {{ . | quote }}
+  valueFrom:
+    secretKeyRef:
+      key: {{ . | quote }}
+      name: {{ $secretName | quote }}
+{{- end }}
+{{- end }}
 {{- end }}
