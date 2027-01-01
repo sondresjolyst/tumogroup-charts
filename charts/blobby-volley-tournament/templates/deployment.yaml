@@ -37,6 +37,9 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env:
+            {{- with .Values.secretEnv }}
+            {{- include "blobby-volley-tournament.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- include "blobby-volley-tournament.env" .Values.env | nindent 12 }}
           volumeMounts:
             - name: tmp
@@ -68,6 +71,9 @@ spec:
             {{- toYaml .Values.resources | nindent 12 }}
           command: ["node", "server.js"]
           env:
+            {{- with .Values.secretEnv }}
+            {{- include "blobby-volley-tournament.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- include "blobby-volley-tournament.env" .Values.env | nindent 12 }}
           volumeMounts:
             - name: cache

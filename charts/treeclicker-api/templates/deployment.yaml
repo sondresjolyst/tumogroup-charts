@@ -62,6 +62,9 @@ spec:
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env:
+            {{- with .Values.secretEnv }}
+            {{- include "treeclicker-api.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- range .Values.env }}
             - name: {{ .name }}
               {{- if .secretKeyRef }}

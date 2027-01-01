@@ -66,6 +66,9 @@ spec:
             - name: Storage__ImagesPath
               value: {{ .Values.persistence.imagesPath | quote }}
             {{- end }}
+            {{- with .Values.secretEnv }}
+            {{- include "altinnendata-api.secretEnv" . | trim | nindent 12 }}
+            {{- end }}
             {{- range .Values.env }}
             - name: {{ .name }}
               {{- if .secretKeyRef }}

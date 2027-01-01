@@ -60,3 +60,22 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Render the secretEnv short form. Each key becomes a variable of the same name, read from that key of the secret.
+*/}}
+{{- define "tumo-issues-api.secretEnv" -}}
+{{- range . }}
+{{- if and .keys (not .secretName) }}
+{{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+{{- end }}
+{{- $secretName := .secretName }}
+{{- range .keys }}
+- name: {{ . }}
+  valueFrom:
+    secretKeyRef:
+      key: {{ . }}
+      name: {{ $secretName }}
+{{- end }}
+{{- end }}
+{{- end }}

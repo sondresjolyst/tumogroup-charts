@@ -110,3 +110,25 @@ The port of the Service. Empty uses server.port. The game needs both to be the s
 {{- end -}}
 {{- $port -}}
 {{- end }}
+
+{{/*
+Render the secretEnv short form. Each key becomes a variable of the same name, read from that key of the secret.
+*/}}
+{{- define "blobby-server.secretEnv" -}}
+{{- range . }}
+{{- if and .keys (not .secretName) }}
+{{- fail (printf "secretEnv item with keys %s has no secretName" (join ", " .keys)) }}
+{{- end }}
+{{- $secretName := .secretName }}
+{{- range .keys }}
+{{- if eq . "BLOBBY_PORT" }}
+{{- fail "set server.port instead of BLOBBY_PORT in secretEnv" }}
+{{- end }}
+- name: {{ . }}
+  valueFrom:
+    secretKeyRef:
+      key: {{ . }}
+      name: {{ $secretName }}
+{{- end }}
+{{- end }}
+{{- end }}

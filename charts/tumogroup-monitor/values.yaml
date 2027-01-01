@@ -61,6 +61,7 @@ ingress:
   className: "nginx"
   annotations: {}
   hosts: []
+  # An entry without hosts covers every host in ingress.hosts.
   tls: []
 
 resources:
@@ -79,6 +80,13 @@ affinity: {}
 
 env: []
 
+# Short form for variables read from a secret. Each key becomes a variable of the same name.
+# These come before the env entries.
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY
+
 # The page reads only the page secret. The job secret holds the GitHub App private key.
 cronjob:
   enabled: true
@@ -94,6 +102,8 @@ cronjob:
       cpu: 250m
       memory: 256Mi
   env: []
+  # Same short form as secretEnv, for the refresh job.
+  secretEnv: []
 
 # Runs Renovate in the cluster. The ingest container stores the run in the monitor database.
 # The dry-run CronJob is always suspended. Start it by hand with kubectl create job --from=cronjob/<name>.
@@ -141,6 +151,8 @@ renovate:
       ephemeral-storage: 8Gi
   # Env for the token init container, such as RENOVATE_GITHUB_CLIENT_ID and the Renovate app private key secret.
   tokenEnv: []
+  # Same short form as secretEnv, for the token init container.
+  tokenSecretEnv: []
   ingestResources:
     requests:
       cpu: 100m
@@ -150,8 +162,12 @@ renovate:
       memory: 512Mi
   # Env for the ingest container, such as DATABASE_URL.
   ingestEnv: []
+  # Same short form as secretEnv, for the ingest container.
+  ingestSecretEnv: []
   # Extra env for the Renovate container.
   env: []
+  # Same short form as secretEnv, for the Renovate container.
+  secretEnv: []
   # Renovate global config, rendered as JSON.
   config: {}
   grafana:

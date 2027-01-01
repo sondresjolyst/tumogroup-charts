@@ -1,0 +1,64 @@
+{{- $traefik := .Values.ingress.traefik | default dict }}
+{{- if and .Values.ingress.enabled $traefik.denyPaths }}
+{{- $fullName := include "altinnendata-api.fullname" . }}
+{{- $name := printf "%s-deny-paths" $fullName }}
+{{- if not .Values.ingress.hosts }}
+{{- fail "ingress.traefik.denyPaths needs at least one host in ingress.hosts" }}
+{{- end }}
+{{- $tlsSecret := "" }}
+{{- with .Values.ingress.tls }}
+{{- $tlsSecret = (first .).secretName }}
+{{- end }}
+{{- if not $tlsSecret }}
+{{- fail "ingress.traefik.denyPaths needs a secretName in the first ingress.tls entry" }}
+{{- end }}
+{{- $hosts := list }}
+{{- range .Values.ingress.hosts }}
+{{- $hosts = append $hosts (printf "Host(`%s`)" .host) }}
+{{- end }}
+{{- $paths := list }}
+{{- range $traefik.denyPaths }}
+{{- $paths = append $paths (printf "PathPrefix(`%s`)" .) }}
+{{- end }}
+{{- $hostMatch := join " || " $hosts }}
+{{- if gt (len $hosts) 1 }}
+{{- $hostMatch = printf "(%s)" $hostMatch }}
+{{- end }}
+{{- $pathMatch := join " || " $paths }}
+{{- if gt (len $paths) 1 }}
+{{- $pathMatch = printf "(%s)" $pathMatch }}
+{{- end }}
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "altinnendata-api.labels" . | nindent 4 }}
+spec:
+  # No outside request comes from 127.0.0.1, so this allow list denies everyone.
+  ipAllowList:
+    sourceRange:
+      - 127.0.0.1/32
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "altinnendata-api.labels" . | nindent 4 }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: {{ printf "%s && %s" $hostMatch $pathMatch | quote }}
+      # Above the router the Ingress creates for the same host at /.
+      priority: 100
+      middlewares:
+        - name: {{ $name }}
+      services:
+        - name: {{ $fullName }}
+          port: {{ .Values.service.port }}
+  tls:
+    secretName: {{ $tlsSecret }}
+{{- end }}

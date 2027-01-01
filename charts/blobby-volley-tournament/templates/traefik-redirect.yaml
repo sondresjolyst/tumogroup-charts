@@ -1,0 +1,49 @@
+{{- $traefik := .Values.ingress.traefik | default dict }}
+{{- if and .Values.ingress.enabled $traefik.redirectFrom }}
+{{- $root := . }}
+{{- $fullName := include "blobby-volley-tournament.fullname" . }}
+{{- if not .Values.ingress.hosts }}
+{{- fail "ingress.traefik.redirectFrom needs at least one host in ingress.hosts" }}
+{{- end }}
+{{- $target := (first .Values.ingress.hosts).host }}
+{{- range $index, $item := $traefik.redirectFrom }}
+{{- $name := printf "%s-redirect-%d" $fullName $index }}
+{{- $host := required (printf "ingress.traefik.redirectFrom[%d].host is required" $index) $item.host }}
+{{- $tlsSecret := required (printf "ingress.traefik.redirectFrom[%d].tlsSecretName is required" $index) $item.tlsSecretName }}
+{{- if eq $host $target }}
+{{- fail (printf "ingress.traefik.redirectFrom[%d].host %s is the first ingress host, so the redirect would loop" $index $host) }}
+{{- end }}
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "blobby-volley-tournament.labels" $root | nindent 4 }}
+spec:
+  redirectRegex:
+    regex: "^https?://[^/]+/(.*)"
+    replacement: {{ printf "https://%s/${1}" $target | quote }}
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "blobby-volley-tournament.labels" $root | nindent 4 }}
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: {{ printf "Host(`%s`)" $host | quote }}
+      middlewares:
+        - name: {{ $name }}
+      services:
+        - name: noop@internal
+          kind: TraefikService
+  tls:
+    secretName: {{ $tlsSecret }}
+{{- end }}
+{{- end }}

@@ -61,7 +61,14 @@ ingress:
   className: "nginx"
   annotations: {}
   hosts: []
+  # An entry without hosts covers every host in ingress.hosts.
   tls: []
+  traefik:
+    # Other hosts that send every request to the first ingress host with a permanent redirect.
+    # Needs Traefik. tlsSecretName is a TLS secret in the release namespace that covers the host.
+    redirectFrom: []
+    # - host: example.com
+    #   tlsSecretName: example-wildcard-tls-cert
 
 # The memory limit leaves room for sharp image processing.
 resources:
@@ -79,6 +86,13 @@ affinity: {}
 
 # Each entry has a value or a secretKeyRef. The migrate init container gets the same list, so DATABASE_URL belongs here.
 env: []
+
+# Short form for variables read from a secret. Each key becomes a variable of the same name.
+# These come before the env entries.
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY
 
 # Runs the database migrations before the site starts. The runner takes an advisory lock, so more replicas are safe.
 migrate:

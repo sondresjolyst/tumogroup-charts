@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: sondresjo/bobby-api
   pullPolicy: IfNotPresent
-  tag: "latest"
+  tag: "v1.0.3@sha256:90dd7eda2c5ef71f8769d32333467f6416415b69b553af874beff72f97c741a4"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -32,7 +32,12 @@ ingress:
       paths:
         - path: /
           pathType: Prefix
+  # An entry without hosts covers every host in ingress.hosts.
   tls: []
+  traefik:
+    # Paths that answer 403 Forbidden from outside on every ingress host, such as /health.
+    # Pod probes still work. Needs Traefik and a secretName in the first ingress.tls entry.
+    denyPaths: []
 
 resources: {}
 
@@ -43,3 +48,10 @@ tolerations: []
 affinity: {}
 
 env: []
+
+# Short form for variables read from a secret. Each key becomes a variable of the same name.
+# These come before the env entries.
+secretEnv: []
+# - secretName: my-secrets
+#   keys:
+#     - MY_KEY
