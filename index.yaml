@@ -3016,6 +3016,15 @@ entries:
     version: 0.1.0
   treeclicker-api:
   - apiVersion: v2
+    created: "2027-01-02T08:30:19.472554682Z"
+    description: A Helm chart for Kubernetes
+    digest: ff25e5159440f0d5109849434bad8ed3f7b56432f859017525c40936898bdcbc
+    name: treeclicker-api
+    type: application
+    urls:
+    - https://github.com/sondresjolyst/tumogroup-charts/releases/download/treeclicker-api-0.2.4/treeclicker-api-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
     created: "2027-01-01T17:26:35.018827816Z"
     description: A Helm chart for Kubernetes
     digest: b5a9d5ee257d301274daf25ea518cf313e390d44b9de32e6d6c7ca92f7a48805
@@ -3477,4 +3486,4 @@ entries:
     urls:
     - https://github.com/sondresjolyst/tumogroup-charts/releases/download/tumogroup-monitor-0.1.1/tumogroup-monitor-0.1.1.tgz
     version: 0.1.1
-generated: "2027-01-02T08:18:30.907887738Z"
+generated: "2027-01-02T08:30:19.472886536Z"
