@@ -20,7 +20,7 @@ terminationGracePeriodSeconds: 75
 image:
   repository: ghcr.io/sondresjolyst/tumo-issues-api
   pullPolicy: IfNotPresent
-  tag: "v0.8.0@sha256:acee918c8a25a4db1a3c19236826015b50b020f591c6fe6e59205312fea9a6b5"
+  tag: "v0.8.1@sha256:85c2c6e271ca84f5bce77622a32d83beab2ab2f117cbab3caa6949b26179f6af"
 
 imagePullSecrets: []
 nameOverride: ""
